@@ -136,7 +136,7 @@
                             <div class="job-form-field">
                                 <label for="id_salary_currency">Salary currency</label>
                                 <select id="id_salary_currency" name="salary_currency" class="form-control">
-                                    <option value="BDT" {% if form.salary_currency.value == "BDT" or not form.salary_currency.value %} selected {% endif %}>BDT</option>
+                                    <option value="INR" {% if form.salary_currency.value == "INR" or not form.salary_currency.value %} selected {% endif %}>INR (₹)</option>
                                     <option value="USD" {% if form.salary_currency.value == "USD" %} selected {% endif %}>USD</option>
                                     <option value="EUR" {% if form.salary_currency.value == "EUR" %} selected {% endif %}>EUR</option>
                                     <option value="GBP" {% if form.salary_currency.value == "GBP" %} selected {% endif %}>GBP</option>

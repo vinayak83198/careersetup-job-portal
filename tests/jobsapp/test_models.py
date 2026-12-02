@@ -30,7 +30,7 @@ class BaseTest(TestCase):
             title="Junior Software Engineer",
             description="Looking for Python developer",
             salary=35000,
-            location="Dhaka, Bangladesh",
+            location="Indore, India",
             type="1",
             application_deadline=timezone.now() + timedelta(days=30),
             website="https://www.devsoft.com",

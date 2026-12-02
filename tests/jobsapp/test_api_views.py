@@ -54,7 +54,7 @@ class TestCommonApiViews(APITestCase):
     def test_search_api_view(self):
         url = reverse("jobs-api:search")
         response = self.client.get(
-            url, {"location": "Dhaka", "position": "Software Engineer"}
+            url, {"location": "Indore", "position": "Software Engineer"}
         )
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 

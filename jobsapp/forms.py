@@ -39,11 +39,10 @@ class CreateJobForm(forms.ModelForm):
         self.fields["category"].empty_label = "Select a category"
         self.fields["salary_currency"].widget = forms.Select(
             choices=[
-                ("BDT", "BDT"),
-                ("USD", "USD"),
-                ("EUR", "EUR"),
-                ("GBP", "GBP"),
-                ("INR", "INR"),
+                ("INR", "INR (₹)"),
+                ("USD", "USD ($)"),
+                ("EUR", "EUR (€)"),
+                ("GBP", "GBP (£)"),
             ],
             attrs={"class": "form-control"},
         )

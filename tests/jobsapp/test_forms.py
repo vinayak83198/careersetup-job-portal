@@ -29,7 +29,7 @@ class TestCreateJobForm(TestCase):
             "description": "Looking for Python developer",
             "vacancy": 2,
             "salary": 35000,
-            "location": "Dhaka, Bangladesh",
+            "location": "Indore, India",
             "type": "1",
             "category": self.category.id,
             "company": self.company.id,
@@ -37,7 +37,7 @@ class TestCreateJobForm(TestCase):
             "workplace_type": "on_site",
             "experience_level": "entry",
             "status": "published",
-            "salary_currency": "BDT",
+            "salary_currency": "INR",
             "salary_period": "month",
             "tags": [Tag.objects.create(name="Development").id],
         }
