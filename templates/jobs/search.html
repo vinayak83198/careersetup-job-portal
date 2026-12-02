@@ -20,16 +20,16 @@
 
                 <form method="get" action="{% url 'jobs:search' %}" class="jobs-search">
                     <div class="jobs-search-field">
-                        <label for="position">Position</label>
+                        <label for="position">Role or Skill</label>
                         <input type="text" id="position" name="position"
-                               placeholder="e.g. Frontend engineer"
+                               placeholder="e.g. Python, Django, Backend"
                                value="{{ request.GET.position }}"
                                class="form-control">
                     </div>
                     <div class="jobs-search-field">
                         <label for="location">Location</label>
                         <input type="text" id="location" name="location"
-                               placeholder="e.g. Dhaka"
+                               placeholder="e.g. Indore, Bengaluru, Pune"
                                value="{{ request.GET.location }}"
                                class="form-control">
                     </div>
@@ -43,6 +43,25 @@
                                     {{ category.name }}
                                 </option>
                             {% endfor %}
+                        </select>
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="experience_level">Experience</label>
+                        <select id="experience_level" name="experience_level" class="form-control">
+                            <option value="">All levels</option>
+                            <option value="entry" {% if request.GET.experience_level == "entry" %}selected{% endif %}>Entry level / Fresher</option>
+                            <option value="mid" {% if request.GET.experience_level == "mid" %}selected{% endif %}>Mid level</option>
+                            <option value="senior" {% if request.GET.experience_level == "senior" %}selected{% endif %}>Senior level</option>
+                            <option value="lead" {% if request.GET.experience_level == "lead" %}selected{% endif %}>Lead / Staff</option>
+                        </select>
+                    </div>
+                    <div class="jobs-search-field">
+                        <label for="workplace_type">Workplace</label>
+                        <select id="workplace_type" name="workplace_type" class="form-control">
+                            <option value="">All modes</option>
+                            <option value="on_site" {% if request.GET.workplace_type == "on_site" %}selected{% endif %}>On-site</option>
+                            <option value="remote" {% if request.GET.workplace_type == "remote" %}selected{% endif %}>Remote</option>
+                            <option value="hybrid" {% if request.GET.workplace_type == "hybrid" %}selected{% endif %}>Hybrid</option>
                         </select>
                     </div>
                     <button type="submit" class="jobs-btn jobs-btn--primary">

@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.db.models import Q
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, HttpResponseRedirect, JsonResponse, HttpResponseNotAllowed
 from django.urls import reverse_lazy
@@ -44,15 +45,22 @@ class SearchView(ListView):
 
     def get_queryset(self):
         qs = self.model.objects.unfilled().select_related("company", "category").prefetch_related("tags")
-        location = self.request.GET.get("location", "")
-        position = self.request.GET.get("position", "")
-        category = self.request.GET.get("category", "")
+        location = self.request.GET.get("location", "").strip()
+        position = self.request.GET.get("position", "").strip()
+        category = self.request.GET.get("category", "").strip()
+        experience_level = self.request.GET.get("experience_level", "").strip()
+        workplace_type = self.request.GET.get("workplace_type", "").strip()
+
         if location:
             qs = qs.filter(location__icontains=location)
         if position:
-            qs = qs.filter(title__icontains=position)
+            qs = qs.filter(Q(title__icontains=position) | Q(tags__name__icontains=position)).distinct()
         if category:
             qs = qs.filter(category_id=category)
+        if experience_level:
+            qs = qs.filter(experience_level=experience_level)
+        if workplace_type:
+            qs = qs.filter(workplace_type=workplace_type)
         return qs
 
     def get_context_data(self, **kwargs):
@@ -70,8 +78,14 @@ class JobListView(ListView):
     def get_queryset(self):
         qs = self.model.objects.unfilled().select_related("company", "category").prefetch_related("tags").order_by("-created_at")
         category = self.request.GET.get("category")
+        experience_level = self.request.GET.get("experience_level")
+        workplace_type = self.request.GET.get("workplace_type")
         if category:
             qs = qs.filter(category_id=category)
+        if experience_level:
+            qs = qs.filter(experience_level=experience_level)
+        if workplace_type:
+            qs = qs.filter(workplace_type=workplace_type)
         return qs
 
     def get_context_data(self, **kwargs):

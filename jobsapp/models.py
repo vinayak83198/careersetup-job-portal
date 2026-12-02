@@ -117,7 +117,7 @@ class Job(models.Model):
     salary = models.IntegerField(default=0, blank=True)
     salary_min = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     salary_max = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
-    salary_currency = models.CharField(max_length=5, default="BDT")
+    salary_currency = models.CharField(max_length=5, default="INR")
     salary_period = models.CharField(choices=SalaryPeriod.choices, max_length=10, default=SalaryPeriod.MONTH)
     tags = models.ManyToManyField(Tag)
     vacancy = models.IntegerField(default=1)
